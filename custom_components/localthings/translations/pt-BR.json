@@ -3175,7 +3175,7 @@
     "step": {
       "user": {
         "title": "Adicionar aparelho Samsung",
-        "description": "Informe o endereço IP do seu aparelho Samsung ou deixe em branco para procurá-lo na rede. O LocalThings faz a configuração automaticamente com um certificado autoassinado — a maioria dos aparelhos não precisa de mais nada.",
+        "description": "Informe o endereço IP do seu eletrodoméstico Samsung. Deixe em branco para procurar na sua rede, ou informe uma faixa como 192.168.20.0/24 para procurar nela. O LocalThings faz a configuração automaticamente com um certificado autoassinado — a maioria dos aparelhos não precisa de mais nada.",
         "data": {
           "host": "Endereço IP",
           "use_max_fragment_length": "Usar max_fragment_length"
@@ -3187,7 +3187,7 @@
       },
       "user_reuse": {
         "title": "Adicionar aparelho Samsung",
-        "description": "Informe o endereço IP do seu aparelho Samsung ou deixe em branco para procurá-lo na rede. As credenciais da autoridade certificadora de um aparelho já configurado no LocalThings serão reutilizadas.",
+        "description": "Informe o endereço IP do seu eletrodoméstico Samsung. Deixe em branco para procurar na sua rede, ou informe uma faixa como 192.168.20.0/24 para procurar nela. As credenciais da autoridade certificadora de um aparelho já configurado no LocalThings serão reutilizadas.",
         "data": {
           "host": "Endereço IP",
           "use_max_fragment_length": "Usar max_fragment_length"
@@ -3356,7 +3356,8 @@
       "callback_cert_rejected": "O aparelho retornou a conexão pela porta 8889, mas recusou o certificado autoassinado do Home Assistant. Cole o certificado e a chave da autoridade certificadora AC14K_M para que o LocalThings assine um certificado aceito pelo aparelho; a solicitação de token será executada novamente.",
       "callback_ca_rejected": "O aparelho retornou a conexão pela porta 8889, mas também recusou o certificado assinado pela AC14K_M. Cole um token obtido de outra forma e consulte o log do Home Assistant para verificar o erro de negociação.",
       "ca_refused": "{host} também recusou o certificado assinado por essa autoridade certificadora. Seus metadados de segurança indicam que ele usa apenas certificados, então verifique se você colou a autoridade certificadora AC14K_M e a chave correspondente. O log do Home Assistant registra o alerta exato.",
-      "scan_empty": "A busca não encontrou nenhum aparelho nas sub-redes do Home Assistant. Verifique se o aparelho está ligado e na mesma rede, ou informe o endereço IP."
+      "scan_empty": "A busca não encontrou nenhum aparelho nas sub-redes do Home Assistant. Verifique se o aparelho está ligado e na mesma rede, ou informe o endereço IP.",
+      "scan_range_too_large": "Uma busca cobre no máximo 1022 endereços, ou seja, uma /22. Informe uma faixa menor, por exemplo 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "O dispositivo já está configurado",
@@ -3370,7 +3371,7 @@
     "progress": {
       "probing": "Conectando a {host}. Isso pode levar alguns minutos se o aparelho demorar a responder.",
       "legacy_token": "Aguardando {host} enviar um token de dispositivo ao Home Assistant pela porta 8889. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Isso leva até um minuto e meio.",
-      "scanning": "Procurando eletrodomésticos Samsung na sua rede. Isso leva cerca de um minuto."
+      "scanning": "Procurando eletrodomésticos Samsung. Leva cerca de um minuto em uma rede /24 e mais em uma rede maior."
     }
   },
   "options": {

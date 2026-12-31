@@ -740,11 +740,15 @@ def scan_targets(address: str, prefix: int, skip: Iterable[str] = ()) -> list[st
     A subnet wider than SCAN_MAX_HOSTS is cut to the /24 around `address`;
     a /32 has nobody else to find.
     """
-    interface = ipaddress.ip_interface(f"{address}/{prefix}")
-    network = interface.network
+    network = ipaddress.IPv4Interface(f"{address}/{prefix}").network
     if network.num_addresses - 2 > SCAN_MAX_HOSTS:
-        network = ipaddress.ip_interface(f"{address}/24").network
-    skipped = set(skip) | {address}
+        network = ipaddress.IPv4Interface(f"{address}/24").network
+    return range_targets(network, {address, *skip})
+
+
+def range_targets(network: ipaddress.IPv4Network, skip: Iterable[str] = ()) -> list[str]:
+    """The hosts of `network` except `skip`, for a scan of a range the user gave."""
+    skipped = set(skip)
     return [str(host) for host in network.hosts() if str(host) not in skipped]
 
 

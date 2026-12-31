@@ -1485,6 +1485,18 @@ _SUBMIT_WAIT_S = 5.0
 type _Outcome = ConfigFlowResult | Callable[[], Awaitable[ConfigFlowResult]]
 
 
+def _ipv4_range(text: str) -> ipaddress.IPv4Network | None:
+    """`text` as an IPv4 range such as 192.168.20.0/24, or None. A bare
+    address is not one: it is an appliance to set up."""
+    if "/" not in text:
+        return None
+    try:
+        network_ = ipaddress.ip_network(text, strict=False)
+    except ValueError:
+        return None
+    return network_ if isinstance(network_, ipaddress.IPv4Network) else None
+
+
 class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     # v3 relabels the particulate sensors' recorded statistics; a freshly
     # created entry has none to relabel, so it starts at the migrated
@@ -1660,11 +1672,16 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         host = user_input.get(CONF_HOST, "").strip()
         if not host:
             # No address: look for appliances instead of asking for one.
-            return await self._in_background("", self._scan_step())
+            return await self._in_background("", self._scan_step(None))
+        if (scanned := _ipv4_range(host)) is not None:
+            return await self._in_background("", self._scan_step(scanned))
         return await self._in_background(host, self._user_step(user_input))
 
-    async def _scan_step(self) -> _Outcome:
-        """Scan the subnets Home Assistant is on and offer what answers."""
+    async def _scan_step(self, scanned: ipaddress.IPv4Network | None) -> _Outcome:
+        """Scan a range the user gave, or the subnets Home Assistant is on,
+        and offer what answers."""
+        if scanned is not None and scanned.num_addresses - 2 > probing.SCAN_MAX_HOSTS:
+            return await self._user_step(None, scan_range_too_large=True)
         configured = {
             entry.data[CONF_HOST]
             for entry in self.hass.config_entries.async_entries(DOMAIN)
@@ -1677,10 +1694,14 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 continue
             for ipv4 in adapter["ipv4"]:
                 own.add(ipv4["address"])
-                for host in probing.scan_targets(
-                    ipv4["address"], ipv4["network_prefix"], skip=configured
-                ):
-                    hosts[host] = None
+                if scanned is None:
+                    for host in probing.scan_targets(
+                        ipv4["address"], ipv4["network_prefix"], skip=configured
+                    ):
+                        hosts[host] = None
+        if scanned is not None:
+            for host in probing.range_targets(scanned, configured):
+                hosts[host] = None
         found = await self.hass.async_add_executor_job(
             probing.scan, [host for host in hosts if host not in own]
         )
@@ -1717,7 +1738,11 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return await self.async_step_user({CONF_HOST: user_input[CONF_HOST]})
 
     async def _user_step(
-        self, user_input: dict[str, Any] | None, *, scan_empty: bool = False
+        self,
+        user_input: dict[str, Any] | None,
+        *,
+        scan_empty: bool = False,
+        scan_range_too_large: bool = False,
     ) -> _Outcome:
         existing = self.hass.config_entries.async_entries(DOMAIN)
         # Only certificate entries have a leaf and CA to reuse; a PSK is
@@ -1732,6 +1757,8 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if scan_empty:
             errors["base"] = "scan_empty"
+        if scan_range_too_large:
+            errors["base"] = "scan_range_too_large"
 
         if user_input is not None:
             self._host = user_input[CONF_HOST].strip()

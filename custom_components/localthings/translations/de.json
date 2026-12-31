@@ -3175,7 +3175,7 @@
     "step": {
       "user": {
         "title": "Samsung-Gerät hinzufügen",
-        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein oder lassen Sie das Feld leer, um Ihr Netzwerk nach einem Gerät zu durchsuchen. LocalThings richtet es automatisch mit einem selbstsignierten Zertifikat ein – die meisten Geräte benötigen nichts weiter.",
+        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. Lassen Sie das Feld leer, um Ihr Netzwerk zu durchsuchen, oder geben Sie einen Bereich wie 192.168.20.0/24 ein, um diesen zu durchsuchen. LocalThings richtet es automatisch mit einem selbstsignierten Zertifikat ein – die meisten Geräte benötigen nichts weiter.",
         "data": {
           "host": "IP-Adresse",
           "use_max_fragment_length": "max_fragment_length verwenden"
@@ -3187,7 +3187,7 @@
       },
       "user_reuse": {
         "title": "Samsung-Gerät hinzufügen",
-        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein oder lassen Sie das Feld leer, um Ihr Netzwerk nach einem Gerät zu durchsuchen. Die CA-Zugangsdaten eines bereits vorhandenen LocalThings-Geräts werden wiederverwendet.",
+        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. Lassen Sie das Feld leer, um Ihr Netzwerk zu durchsuchen, oder geben Sie einen Bereich wie 192.168.20.0/24 ein, um diesen zu durchsuchen. Die CA-Zugangsdaten eines bereits vorhandenen LocalThings-Geräts werden wiederverwendet.",
         "data": {
           "host": "IP-Adresse",
           "use_max_fragment_length": "max_fragment_length verwenden"
@@ -3356,7 +3356,8 @@
       "callback_cert_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber das selbstsignierte Zertifikat von Home Assistant abgelehnt. Fügen Sie das AC14K_M-CA-Zertifikat und den Schlüssel ein, damit LocalThings ein akzeptiertes Zertifikat signieren kann; die Token-Anfrage wird dann erneut ausgeführt.",
       "callback_ca_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber auch das mit AC14K_M signierte Zertifikat abgelehnt. Fügen Sie ein auf anderem Weg beschafftes Token ein; der genaue Handshake-Fehler steht im Home Assistant-Protokoll.",
       "ca_refused": "{host} hat auch das von dieser CA signierte Zertifikat abgelehnt. Laut seinen Sicherheitsmetadaten verwendet es nur Zertifikate, prüfen Sie also, ob Sie die AC14K_M-CA und den passenden Schlüssel eingefügt haben. Das Home-Assistant-Protokoll enthält den genauen Alert.",
-      "scan_empty": "Die Suche hat in den Subnetzen von Home Assistant kein Gerät gefunden. Prüfen Sie, ob das Gerät eingeschaltet und im selben Netzwerk ist, oder geben Sie seine IP-Adresse ein."
+      "scan_empty": "Die Suche hat in den Subnetzen von Home Assistant kein Gerät gefunden. Prüfen Sie, ob das Gerät eingeschaltet und im selben Netzwerk ist, oder geben Sie seine IP-Adresse ein.",
+      "scan_range_too_large": "Eine Suche umfasst höchstens 1022 Adressen, also ein /22. Geben Sie einen kleineren Bereich ein, zum Beispiel 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Gerät ist bereits konfiguriert",
@@ -3370,7 +3371,7 @@
     "progress": {
       "probing": "Verbindung zu {host} wird hergestellt. Das kann einige Minuten dauern, wenn das Gerät langsam antwortet.",
       "legacy_token": "Warte darauf, dass {host} ein Gerätetoken an Home Assistant auf Port 8889 sendet. Schalten Sie, während Home Assistant wartet, je nach Modell Remote Control, Smart Control oder Smart Connect ein. Folgen Sie dazu der Anleitung Ihres Geräts. Das dauert bis zu anderthalb Minuten.",
-      "scanning": "Ihr Netzwerk wird nach Samsung-Geräten durchsucht. Das dauert etwa eine Minute."
+      "scanning": "Es wird nach Samsung-Geräten gesucht. Bei einem /24-Netz dauert das etwa eine Minute, bei einem größeren länger."
     }
   },
   "options": {

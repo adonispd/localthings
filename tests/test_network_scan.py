@@ -6,9 +6,11 @@ the config flow's empty-address submission runs it and offers what answered.
 
 from __future__ import annotations
 
+import ipaddress
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import pytest
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -37,6 +39,30 @@ def test_a_wide_subnet_is_cut_to_the_24_around_the_address():
 def test_a_point_to_point_link_has_its_peer_and_a_host_route_nobody():
     assert probing.scan_targets("10.0.0.1", 31) == ["10.0.0.0"]
     assert probing.scan_targets("10.0.0.1", 32) == []
+
+
+def test_a_range_gives_its_hosts_less_the_skipped():
+    network = ipaddress.IPv4Network("192.168.20.0/30")
+
+    assert probing.range_targets(network) == ["192.168.20.1", "192.168.20.2"]
+    assert probing.range_targets(network, ["192.168.20.1"]) == ["192.168.20.2"]
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("192.168.20.0/24", "192.168.20.0/24"),
+        ("192.168.20.77/24", "192.168.20.0/24"),
+        ("10.0.0.0/22", "10.0.0.0/22"),
+    ],
+)
+def test_text_with_a_prefix_is_a_range(text, expected):
+    assert str(cf._ipv4_range(text)) == expected
+
+
+@pytest.mark.parametrize("text", ["192.168.20.5", "samsung.local", "192.168.20.0/33", "fe80::/64"])
+def test_anything_else_is_not_a_range(text):
+    assert cf._ipv4_range(text) is None
 
 
 def test_scan_keeps_only_what_answered_in_address_order():
@@ -144,3 +170,49 @@ async def test_the_address_picked_from_a_scan_is_set_up_as_if_typed(
         )
 
     user.assert_awaited_once_with({CONF_HOST: "192.168.1.20"})
+
+
+async def _submit(hass: HomeAssistant, host: str, found=()):
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    with (
+        patch.object(cf.network, "async_get_adapters", return_value=_adapters()),
+        patch.object(cf.probing, "scan", return_value=list(found)) as scan,
+    ):
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_HOST: host}
+        )
+    return result, scan
+
+
+async def test_a_range_is_scanned_instead_of_the_adapters_subnets(
+    hass: HomeAssistant, enable_custom_integrations
+):
+    result, scan = await _submit(hass, "192.168.20.0/29", [probing.ScanHit("192.168.20.3")])
+
+    assert result["step_id"] == "scan_results"
+    assert scan.call_args.args[0] == [f"192.168.20.{n}" for n in range(1, 7)]
+
+
+async def test_a_range_leaves_out_this_machines_own_address(
+    hass: HomeAssistant, enable_custom_integrations
+):
+    _result, scan = await _submit(hass, "192.168.1.0/30")
+
+    assert scan.call_args.args[0] == ["192.168.1.1"]
+
+
+async def test_a_range_wider_than_the_limit_is_refused_before_scanning(
+    hass: HomeAssistant, enable_custom_integrations
+):
+    result, scan = await _submit(hass, "10.0.0.0/16")
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "user"
+    assert result["errors"] == {"base": "scan_range_too_large"}
+    scan.assert_not_called()
+
+
+async def test_a_range_at_the_limit_is_scanned(hass: HomeAssistant, enable_custom_integrations):
+    _result, scan = await _submit(hass, "10.0.0.0/22")
+
+    assert len(scan.call_args.args[0]) == probing.SCAN_MAX_HOSTS

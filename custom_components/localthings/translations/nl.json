@@ -3175,7 +3175,7 @@
     "step": {
       "user": {
         "title": "Samsung-apparaat toevoegen",
-        "description": "Voer het IP-adres van je Samsung-apparaat in of laat het veld leeg om je netwerk naar een apparaat te scannen. LocalThings stelt het automatisch in met een zelfondertekend certificaat; de meeste apparaten hebben verder niets nodig.",
+        "description": "Voer het IP-adres van je Samsung-apparaat in. Laat het veld leeg om je netwerk te scannen, of voer een bereik in zoals 192.168.20.0/24 om dat te scannen. LocalThings stelt het automatisch in met een zelfondertekend certificaat; de meeste apparaten hebben verder niets nodig.",
         "data": {
           "host": "IP-adres",
           "use_max_fragment_length": "max_fragment_length gebruiken"
@@ -3187,7 +3187,7 @@
       },
       "user_reuse": {
         "title": "Samsung-apparaat toevoegen",
-        "description": "Voer het IP-adres van je Samsung-apparaat in of laat het veld leeg om je netwerk naar een apparaat te scannen. De CA-inloggegevens van een bestaand LocalThings-apparaat worden hergebruikt.",
+        "description": "Voer het IP-adres van je Samsung-apparaat in. Laat het veld leeg om je netwerk te scannen, of voer een bereik in zoals 192.168.20.0/24 om dat te scannen. De CA-inloggegevens van een bestaand LocalThings-apparaat worden hergebruikt.",
         "data": {
           "host": "IP-adres",
           "use_max_fragment_length": "max_fragment_length gebruiken"
@@ -3356,7 +3356,8 @@
       "callback_cert_rejected": "Het apparaat belde terug op poort 8889, maar weigerde het zelfondertekende certificaat van Home Assistant. Plak het AC14K_M-CA-certificaat en de sleutel zodat LocalThings er een kan ondertekenen dat wel wordt geaccepteerd; daarna wordt de tokenaanvraag opnieuw uitgevoerd.",
       "callback_ca_rejected": "Het apparaat belde terug op poort 8889, maar weigerde ook het met AC14K_M ondertekende certificaat. Plak een token dat je op een andere manier hebt verkregen; de handshakefout staat in het Home Assistant-logboek.",
       "ca_refused": "{host} heeft ook het certificaat geweigerd dat met die CA is ondertekend. Volgens de beveiligingsmetadata gebruikt het alleen certificaten, dus controleer of je de AC14K_M-CA en de bijbehorende sleutel hebt geplakt. Het Home Assistant-logboek bevat de exacte alert.",
-      "scan_empty": "De scan vond geen apparaat in de subnetten waarin Home Assistant zit. Controleer of het apparaat aanstaat en in hetzelfde netwerk zit, of voer het IP-adres in."
+      "scan_empty": "De scan vond geen apparaat in de subnetten waarin Home Assistant zit. Controleer of het apparaat aanstaat en in hetzelfde netwerk zit, of voer het IP-adres in.",
+      "scan_range_too_large": "Een scan omvat maximaal 1022 adressen, oftewel een /22. Voer een kleiner bereik in, bijvoorbeeld 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Apparaat is al geconfigureerd",
@@ -3370,7 +3371,7 @@
     "progress": {
       "probing": "Verbinding maken met {host}. Dit kan een paar minuten duren als het apparaat traag antwoordt.",
       "legacy_token": "Wachten tot {host} een apparaattoken naar Home Assistant stuurt op poort 8889. Schakel terwijl Home Assistant wacht de functie Remote Control, Smart Control of Smart Connect in volgens de handleiding van je model. Dit duurt tot anderhalve minuut.",
-      "scanning": "Je netwerk wordt doorzocht op Samsung-apparaten. Dit duurt ongeveer een minuut."
+      "scanning": "Er wordt gezocht naar Samsung-apparaten. Op een /24-netwerk duurt dit ongeveer een minuut, op een groter netwerk langer."
     }
   },
   "options": {

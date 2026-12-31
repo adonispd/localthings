@@ -3175,7 +3175,7 @@
     "step": {
       "user": {
         "title": "Add Samsung appliance",
-        "description": "Enter the IP address of your Samsung appliance, or leave it empty to scan your network for one. LocalThings sets it up automatically with a self-signed certificate — most appliances need nothing else.",
+        "description": "Enter the IP address of your Samsung appliance. Leave it empty to scan your network, or enter a range such as 192.168.20.0/24 to scan that one. LocalThings sets it up automatically with a self-signed certificate — most appliances need nothing else.",
         "data": {
           "host": "IP address",
           "use_max_fragment_length": "Use max_fragment_length"
@@ -3187,7 +3187,7 @@
       },
       "user_reuse": {
         "title": "Add Samsung appliance",
-        "description": "Enter the IP address of your Samsung appliance, or leave it empty to scan your network for one. The CA credentials from an existing LocalThings appliance will be reused.",
+        "description": "Enter the IP address of your Samsung appliance. Leave it empty to scan your network, or enter a range such as 192.168.20.0/24 to scan that one. The CA credentials from an existing LocalThings appliance will be reused.",
         "data": {
           "host": "IP address",
           "use_max_fragment_length": "Use max_fragment_length"
@@ -3356,7 +3356,8 @@
       "callback_cert_rejected": "The appliance called back on port 8889 but refused Home Assistant's self-signed certificate. Paste the AC14K_M CA certificate and key so LocalThings can sign one it accepts; the token request then runs again.",
       "callback_ca_rejected": "The appliance called back on port 8889 but refused the AC14K_M-signed certificate too. Paste a token you obtained another way, and see the Home Assistant log for the handshake error.",
       "ca_refused": "{host} also refused the certificate signed by that CA. Its security metadata says it takes only certificates, so check that you pasted the AC14K_M CA and its matching key. The Home Assistant log records the exact alert.",
-      "scan_empty": "The scan found no appliance on the subnets Home Assistant is on. Check that the appliance is on and on the same network, or enter its IP address."
+      "scan_empty": "The scan found no appliance on the subnets Home Assistant is on. Check that the appliance is on and on the same network, or enter its IP address.",
+      "scan_range_too_large": "A scan covers at most 1022 addresses, a /22. Enter a smaller range, such as 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Device is already configured",
@@ -3370,7 +3371,7 @@
     "progress": {
       "probing": "Connecting to {host}. This can take a couple of minutes if the appliance is slow to answer.",
       "legacy_token": "Waiting for {host} to send a device token to Home Assistant on port 8889. While Home Assistant waits, switch on Remote Control, Smart Control or Smart Connect, whichever your model has, as its manual describes. This takes up to a minute and a half.",
-      "scanning": "Scanning your network for Samsung appliances. This takes about a minute."
+      "scanning": "Scanning for Samsung appliances. This takes about a minute for a /24 network and longer for a larger one."
     }
   },
   "options": {

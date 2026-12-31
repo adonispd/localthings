@@ -3316,13 +3316,17 @@
       },
       "scan_results": {
         "title": "Gevonden apparaten",
-        "description": "Kies het apparaat dat je wilt instellen. Een adres dat niet in de lijst staat, kun je intypen.",
+        "description": "Vink de apparaten aan die je wilt instellen. Het eerste opent nu; elk van de andere wacht onder Ontdekt. Om er een toe te voegen die niet in de lijst staat, begin je opnieuw en typ je het adres.",
         "data": {
           "host": "IP-adres"
         },
         "data_description": {
           "host": "De apparaten die in je netwerk hebben geantwoord."
         }
+      },
+      "scan_confirm": {
+        "title": "Samsung-apparaat gevonden",
+        "description": "De scan vond een apparaat op {host}. Wil je het instellen met LocalThings?"
       }
     },
     "error": {
@@ -3372,7 +3376,8 @@
       "probing": "Verbinding maken met {host}. Dit kan een paar minuten duren als het apparaat traag antwoordt.",
       "legacy_token": "Wachten tot {host} een apparaattoken naar Home Assistant stuurt op poort 8889. Schakel terwijl Home Assistant wacht de functie Remote Control, Smart Control of Smart Connect in volgens de handleiding van je model. Dit duurt tot anderhalve minuut.",
       "scanning": "Er wordt gezocht naar Samsung-apparaten. Op een /24-netwerk duurt dit ongeveer een minuut, op een groter netwerk langer."
-    }
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {

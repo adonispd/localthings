@@ -3316,13 +3316,17 @@
       },
       "scan_results": {
         "title": "Dispositivi trovati",
-        "description": "Scegli il dispositivo da configurare. Puoi digitare un indirizzo che non è nell'elenco.",
+        "description": "Seleziona i dispositivi da configurare. Il primo si apre ora; ciascuno degli altri resta in attesa in Rilevati. Per aggiungerne uno che non è nell'elenco, ricomincia e digita il suo indirizzo.",
         "data": {
           "host": "Indirizzo IP"
         },
         "data_description": {
           "host": "I dispositivi che hanno risposto nella tua rete."
         }
+      },
+      "scan_confirm": {
+        "title": "Dispositivo Samsung trovato",
+        "description": "La ricerca ha trovato un dispositivo all'indirizzo {host}. Vuoi configurarlo con LocalThings?"
       }
     },
     "error": {
@@ -3372,7 +3376,8 @@
       "probing": "Connessione a {host}. Può richiedere un paio di minuti se il dispositivo risponde lentamente.",
       "legacy_token": "In attesa che {host} invii un token del dispositivo a Home Assistant sulla porta 8889. Mentre Home Assistant attende, attiva Remote Control, Smart Control o Smart Connect in base al modello, seguendo le istruzioni del manuale. Richiede fino a un minuto e mezzo.",
       "scanning": "Ricerca di dispositivi Samsung. Richiede circa un minuto su una rete /24 e di più su una rete più grande."
-    }
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {

@@ -11,7 +11,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
-from homeassistant.config_entries import SOURCE_USER
+from homeassistant.config_entries import SOURCE_INTEGRATION_DISCOVERY, SOURCE_USER
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant.common import MockConfigEntry
@@ -147,8 +147,10 @@ async def test_an_empty_address_scans_and_offers_what_answered(
     # Not this machine, not a configured appliance, and not a disabled adapter.
     assert "192.168.1.2" not in hosts and "192.168.1.50" not in hosts
     assert not any(host.startswith("172.17.") for host in hosts)
-    options = result["data_schema"].schema[CONF_HOST].config["options"]
-    assert options == [{"value": "192.168.1.20", "label": "192.168.1.20 (DW60)"}]
+    config = result["data_schema"].schema[CONF_HOST].config
+    assert config["options"] == [{"value": "192.168.1.20", "label": "192.168.1.20 (DW60)"}]
+    # Tick boxes: several appliances can be picked at once.
+    assert config["multiple"] is True and config["mode"] == "list"
 
 
 async def test_a_scan_that_finds_nothing_returns_to_the_form_with_a_reason(
@@ -170,10 +172,68 @@ async def test_the_address_picked_from_a_scan_is_set_up_as_if_typed(
         cf.LocalThingsConfigFlow, "async_step_user", return_value={"type": FlowResultType.ABORT}
     ) as user:
         await hass.config_entries.flow.async_configure(
-            result["flow_id"], {CONF_HOST: "192.168.1.20"}
+            result["flow_id"], {CONF_HOST: ["192.168.1.20"]}
         )
 
     user.assert_awaited_once_with({CONF_HOST: "192.168.1.20"})
+
+
+async def test_several_picked_appliances_continue_one_and_wait_the_rest_under_discovered(
+    hass: HomeAssistant, enable_custom_integrations
+):
+    hits = [probing.ScanHit(f"192.168.1.{n}") for n in (20, 21, 22)]
+    result, _scan = await _submit_empty(hass, hits)
+
+    with patch.object(
+        cf.LocalThingsConfigFlow, "async_step_user", return_value={"type": FlowResultType.ABORT}
+    ) as user:
+        await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_HOST: ["192.168.1.20", "192.168.1.21", "192.168.1.22"]}
+        )
+        await hass.async_block_till_done()
+
+    user.assert_awaited_once_with({CONF_HOST: "192.168.1.20"})
+    waiting = {
+        flow["context"]["title_placeholders"]["host"]: flow
+        for flow in hass.config_entries.flow.async_progress_by_handler(DOMAIN)
+        if flow["context"]["source"] == "integration_discovery"
+    }
+    assert sorted(waiting) == ["192.168.1.21", "192.168.1.22"]
+    assert all(flow["step_id"] == "scan_confirm" for flow in waiting.values())
+
+
+async def test_a_waiting_appliance_continues_with_its_own_address(
+    hass: HomeAssistant, enable_custom_integrations
+):
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={"source": SOURCE_INTEGRATION_DISCOVERY},
+        data={CONF_HOST: "192.168.1.21"},
+    )
+    assert result["step_id"] == "scan_confirm"
+    assert result["description_placeholders"] == {"host": "192.168.1.21"}
+
+    with patch.object(
+        cf.LocalThingsConfigFlow, "async_step_user", return_value={"type": FlowResultType.ABORT}
+    ) as user:
+        await hass.config_entries.flow.async_configure(result["flow_id"], {})
+
+    user.assert_awaited_once_with({CONF_HOST: "192.168.1.21"})
+
+
+async def test_an_appliance_already_set_up_is_not_left_waiting(
+    hass: HomeAssistant, enable_custom_integrations
+):
+    MockConfigEntry(domain=DOMAIN, data={CONF_HOST: "192.168.1.21"}).add_to_hass(hass)
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={"source": SOURCE_INTEGRATION_DISCOVERY},
+        data={CONF_HOST: "192.168.1.21"},
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
 
 
 async def _submit(hass: HomeAssistant, host: str, found=()):

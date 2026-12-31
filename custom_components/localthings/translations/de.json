@@ -3316,13 +3316,17 @@
       },
       "scan_results": {
         "title": "Gefundene Geräte",
-        "description": "Wählen Sie das Gerät aus, das eingerichtet werden soll. Eine Adresse, die nicht aufgeführt ist, können Sie eintippen.",
+        "description": "Haken Sie die Geräte an, die eingerichtet werden sollen. Das erste öffnet sich jetzt, jedes weitere wartet unter „Entdeckt“. Um ein Gerät hinzuzufügen, das nicht aufgeführt ist, beginnen Sie von vorn und geben Sie seine Adresse ein.",
         "data": {
           "host": "IP-Adresse"
         },
         "data_description": {
           "host": "Die Geräte, die in Ihrem Netzwerk geantwortet haben."
         }
+      },
+      "scan_confirm": {
+        "title": "Samsung-Gerät gefunden",
+        "description": "Die Suche hat ein Gerät unter {host} gefunden. Soll es mit LocalThings eingerichtet werden?"
       }
     },
     "error": {
@@ -3372,7 +3376,8 @@
       "probing": "Verbindung zu {host} wird hergestellt. Das kann einige Minuten dauern, wenn das Gerät langsam antwortet.",
       "legacy_token": "Warte darauf, dass {host} ein Gerätetoken an Home Assistant auf Port 8889 sendet. Schalten Sie, während Home Assistant wartet, je nach Modell Remote Control, Smart Control oder Smart Connect ein. Folgen Sie dazu der Anleitung Ihres Geräts. Das dauert bis zu anderthalb Minuten.",
       "scanning": "Es wird nach Samsung-Geräten gesucht. Bei einem /24-Netz dauert das etwa eine Minute, bei einem größeren länger."
-    }
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {

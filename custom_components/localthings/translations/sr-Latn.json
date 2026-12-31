@@ -3316,13 +3316,17 @@
       },
       "scan_results": {
         "title": "Pronađeni uređaji",
-        "description": "Izaberite uređaj koji želite da podesite. Adresu koje nema na listi možete uneti ručno.",
+        "description": "Označite uređaje koje želite da podesite. Prvi se otvara odmah, a svaki od ostalih čeka u odeljku Otkriveno. Da biste dodali uređaj kojeg nema na listi, počnite iznova i unesite njegovu adresu.",
         "data": {
           "host": "IP adresa"
         },
         "data_description": {
           "host": "Uređaji koji su odgovorili u vašoj mreži."
         }
+      },
+      "scan_confirm": {
+        "title": "Pronađen Samsung uređaj",
+        "description": "Pretraga je pronašla uređaj na adresi {host}. Želite li da ga podesite pomoću LocalThings?"
       }
     },
     "error": {
@@ -3372,7 +3376,8 @@
       "probing": "Povezivanje sa {host}. Ovo može da potraje nekoliko minuta ako uređaj sporo odgovara.",
       "legacy_token": "Čeka se da {host} pošalje token uređaja u Home Assistant na port 8889. Dok Home Assistant čeka, uključite Remote Control, Smart Control ili Smart Connect prema uputstvu za vaš model. Ovo traje do minut i po.",
       "scanning": "Pretraga Samsung uređaja. U mreži /24 traje oko minut, a u većoj duže."
-    }
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {

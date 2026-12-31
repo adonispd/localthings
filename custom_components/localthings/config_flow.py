@@ -19,7 +19,12 @@ from typing import TYPE_CHECKING, Any, cast
 
 from homeassistant import config_entries
 from homeassistant.components import network
-from homeassistant.config_entries import SOURCE_DHCP, SOURCE_REAUTH, ConfigFlowResult
+from homeassistant.config_entries import (
+    SOURCE_DHCP,
+    SOURCE_INTEGRATION_DISCOVERY,
+    SOURCE_REAUTH,
+    ConfigFlowResult,
+)
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import format_mac
@@ -1714,6 +1719,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 {
                     vol.Required(CONF_HOST): SelectSelector(
                         SelectSelectorConfig(
+                            multiple=True,
                             options=[
                                 {
                                     "value": hit.host,
@@ -1721,8 +1727,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                                 }
                                 for hit in found
                             ],
-                            mode=SelectSelectorMode.DROPDOWN,
-                            custom_value=True,
+                            mode=SelectSelectorMode.LIST,
                         )
                     )
                 }
@@ -1732,10 +1737,52 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_scan_results(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Set up the address picked from a scan, as if it had been typed."""
+        """Set up the addresses picked from a scan, as if each had been typed.
+
+        A flow makes one entry, so the first address continues here and each
+        other one becomes a flow of its own under Discovered.
+        """
         if user_input is None:
             return await self.async_step_user()
-        return await self.async_step_user({CONF_HOST: user_input[CONF_HOST]})
+        picked = user_input[CONF_HOST]
+        hosts = [picked] if isinstance(picked, str) else list(dict.fromkeys(picked))
+        if not hosts:
+            return await self.async_step_user()
+        for host in hosts[1:]:
+            self.hass.async_create_task(
+                self.hass.config_entries.flow.async_init(
+                    DOMAIN,
+                    context={"source": SOURCE_INTEGRATION_DISCOVERY},
+                    data={CONF_HOST: host},
+                )
+            )
+        return await self.async_step_user({CONF_HOST: hosts[0]})
+
+    async def async_step_integration_discovery(
+        self, discovery_info: dict[str, Any]
+    ) -> ConfigFlowResult:
+        """An appliance picked from a scan alongside others, waiting its turn."""
+        host = discovery_info[CONF_HOST]
+        if any(
+            entry.data.get(CONF_HOST) == host
+            for entry in self.hass.config_entries.async_entries(DOMAIN)
+        ):
+            return self.async_abort(reason="already_configured")
+        await self.async_set_unique_id(f"scan_{host}")
+        self._abort_if_unique_id_configured()
+        self._host = host
+        self.context["title_placeholders"] = {"host": host}
+        return await self.async_step_scan_confirm()
+
+    async def async_step_scan_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Set up an appliance a scan found, from its address."""
+        if user_input is None:
+            return self.async_show_form(
+                step_id="scan_confirm", description_placeholders={"host": self._host}
+            )
+        return await self.async_step_user({CONF_HOST: self._host})
 
     async def _user_step(
         self,

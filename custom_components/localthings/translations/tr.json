@@ -3316,13 +3316,17 @@
       },
       "scan_results": {
         "title": "Bulunan cihazlar",
-        "description": "Kurulacak cihazı seçin. Listede olmayan bir adresi elle girebilirsiniz.",
+        "description": "Kurulacak cihazları işaretleyin. İlki hemen açılır, diğerlerinin her biri Keşfedilenler bölümünde bekler. Listede olmayan bir cihaz eklemek için baştan başlayın ve adresini girin.",
         "data": {
           "host": "IP adresi"
         },
         "data_description": {
           "host": "Ağınızda yanıt veren cihazlar."
         }
+      },
+      "scan_confirm": {
+        "title": "Samsung cihazı bulundu",
+        "description": "Arama, {host} adresinde bir cihaz buldu. LocalThings ile kurulsun mu?"
       }
     },
     "error": {
@@ -3372,7 +3376,8 @@
       "probing": "{host} adresine bağlanılıyor. Cihaz yavaş yanıt verirse bu işlem birkaç dakika sürebilir.",
       "legacy_token": "{host} adresinden Home Assistant'a 8889 bağlantı noktası üzerinden cihaz belirteci gönderilmesi bekleniyor. Home Assistant beklerken kullanım kılavuzunda açıklandığı gibi modelinizde bulunan Uzaktan Kontrol, Smart Control veya Smart Connect özelliğini açın. Bu işlem 90 saniye kadar sürebilir.",
       "scanning": "Samsung cihazları aranıyor. /24 ağında yaklaşık bir dakika, daha büyük bir ağda daha uzun sürer."
-    }
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {

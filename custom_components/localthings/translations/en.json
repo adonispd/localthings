@@ -3316,13 +3316,17 @@
       },
       "scan_results": {
         "title": "Appliances found",
-        "description": "Choose the appliance to set up. An address that is not listed can be typed in.",
+        "description": "Tick the appliances to set up. The first opens now; each of the others waits under Discovered. To add one that is not listed, start again and type its address.",
         "data": {
           "host": "IP address"
         },
         "data_description": {
           "host": "The appliances that answered on your network."
         }
+      },
+      "scan_confirm": {
+        "title": "Samsung appliance found",
+        "description": "The scan found an appliance at {host}. Set it up with LocalThings?"
       }
     },
     "error": {
@@ -3372,7 +3376,8 @@
       "probing": "Connecting to {host}. This can take a couple of minutes if the appliance is slow to answer.",
       "legacy_token": "Waiting for {host} to send a device token to Home Assistant on port 8889. While Home Assistant waits, switch on Remote Control, Smart Control or Smart Connect, whichever your model has, as its manual describes. This takes up to a minute and a half.",
       "scanning": "Scanning for Samsung appliances. This takes about a minute for a /24 network and longer for a larger one."
-    }
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {

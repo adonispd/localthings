@@ -144,13 +144,17 @@
       },
       "scan_results": {
         "title": "Electrodomésticos encontrados",
-        "description": "Elige el electrodoméstico que quieres configurar. Puedes escribir una dirección que no aparezca en la lista.",
+        "description": "Marca los electrodomésticos que quieres configurar. El primero se abre ahora; cada uno de los demás espera en Descubiertos. Para añadir uno que no aparezca en la lista, empieza de nuevo y escribe su dirección.",
         "data": {
           "host": "Dirección IP"
         },
         "data_description": {
           "host": "Los electrodomésticos que respondieron en tu red."
         }
+      },
+      "scan_confirm": {
+        "title": "Electrodoméstico Samsung encontrado",
+        "description": "La búsqueda encontró un electrodoméstico en {host}. ¿Quieres configurarlo con LocalThings?"
       }
     },
     "error": {
@@ -200,7 +204,8 @@
       "probing": "Conectando con {host}. Puede tardar un par de minutos si el electrodoméstico responde despacio.",
       "legacy_token": "Esperando a que {host} envíe un token de dispositivo a Home Assistant por el puerto 8889. Mientras Home Assistant espera, activa Remote Control, Smart Control o Smart Connect según el modelo y las instrucciones del manual. Tarda hasta un minuto y medio.",
       "scanning": "Buscando electrodomésticos Samsung. Tarda aproximadamente un minuto en una red /24 y más en una mayor."
-    }
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {

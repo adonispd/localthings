@@ -92,11 +92,15 @@ def test_a_dtls_answer_makes_a_hit_and_names_the_model():
             probing,
             "_read_plaintext_identity",
             return_value=probing.PlaintextIdentity(
-                device_id="x", model="DW60", vendor_id="", firmware="", name="Dishwasher"
+                device_id="x",
+                model="DA_WM_TP2_20_COMMON|20260041|20010002011411A602",
+                vendor_id="",
+                firmware="",
+                name="Washer",
             ),
         ),
     ):
-        assert probing._scan_one("10.0.0.7") == probing.ScanHit("10.0.0.7", "DW60")
+        assert probing._scan_one("10.0.0.7") == probing.ScanHit("10.0.0.7", "DA_WM_TP2_20_COMMON")
 
 
 def test_the_legacy_bridge_alone_makes_a_hit():

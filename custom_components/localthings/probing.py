@@ -34,7 +34,7 @@ from .const import (
     PREFERRED_PROBE_PORTS,
     PROBE_PORT_RANGE,
 )
-from .registry.identity import device_types_of
+from .registry.identity import device_types_of, resolve_model
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -775,7 +775,9 @@ def _scan_one(host: str) -> ScanHit | None:
     with contextlib.suppress(Exception):
         _advertised, port = _discover_advertised_ports(host)
         if port is not None and (identity := _read_plaintext_identity(host, port)):
-            label = identity.model or identity.name
+            # `mnmo` is `<model>|<board>|...`; only the part before the pipe
+            # reads as a model (resolve_model).
+            label = resolve_model(identity.model, None) or identity.name
     return ScanHit(host, label)
 
 

@@ -3175,7 +3175,7 @@
     "step": {
       "user": {
         "title": "Samsung-Gerät hinzufügen",
-        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. LocalThings richtet es automatisch mit einem selbstsignierten Zertifikat ein – die meisten Geräte benötigen nichts weiter.",
+        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein oder lassen Sie das Feld leer, um Ihr Netzwerk nach einem Gerät zu durchsuchen. LocalThings richtet es automatisch mit einem selbstsignierten Zertifikat ein – die meisten Geräte benötigen nichts weiter.",
         "data": {
           "host": "IP-Adresse",
           "use_max_fragment_length": "max_fragment_length verwenden"
@@ -3187,7 +3187,7 @@
       },
       "user_reuse": {
         "title": "Samsung-Gerät hinzufügen",
-        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. Die CA-Zugangsdaten eines bereits vorhandenen LocalThings-Geräts werden wiederverwendet.",
+        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein oder lassen Sie das Feld leer, um Ihr Netzwerk nach einem Gerät zu durchsuchen. Die CA-Zugangsdaten eines bereits vorhandenen LocalThings-Geräts werden wiederverwendet.",
         "data": {
           "host": "IP-Adresse",
           "use_max_fragment_length": "max_fragment_length verwenden"
@@ -3315,13 +3315,13 @@
         }
       },
       "scan_results": {
-        "title": "Appliances found",
-        "description": "Choose the appliance to set up. An address that is not listed can be typed in.",
+        "title": "Gefundene Geräte",
+        "description": "Wählen Sie das Gerät aus, das eingerichtet werden soll. Eine Adresse, die nicht aufgeführt ist, können Sie eintippen.",
         "data": {
-          "host": "IP address"
+          "host": "IP-Adresse"
         },
         "data_description": {
-          "host": "The appliances that answered on your network."
+          "host": "Die Geräte, die in Ihrem Netzwerk geantwortet haben."
         }
       }
     },
@@ -3356,7 +3356,7 @@
       "callback_cert_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber das selbstsignierte Zertifikat von Home Assistant abgelehnt. Fügen Sie das AC14K_M-CA-Zertifikat und den Schlüssel ein, damit LocalThings ein akzeptiertes Zertifikat signieren kann; die Token-Anfrage wird dann erneut ausgeführt.",
       "callback_ca_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber auch das mit AC14K_M signierte Zertifikat abgelehnt. Fügen Sie ein auf anderem Weg beschafftes Token ein; der genaue Handshake-Fehler steht im Home Assistant-Protokoll.",
       "ca_refused": "{host} hat auch das von dieser CA signierte Zertifikat abgelehnt. Laut seinen Sicherheitsmetadaten verwendet es nur Zertifikate, prüfen Sie also, ob Sie die AC14K_M-CA und den passenden Schlüssel eingefügt haben. Das Home-Assistant-Protokoll enthält den genauen Alert.",
-      "scan_empty": "The scan found no appliance on the subnets Home Assistant is on. Check that the appliance is on and on the same network, or enter its IP address."
+      "scan_empty": "Die Suche hat in den Subnetzen von Home Assistant kein Gerät gefunden. Prüfen Sie, ob das Gerät eingeschaltet und im selben Netzwerk ist, oder geben Sie seine IP-Adresse ein."
     },
     "abort": {
       "already_configured": "Gerät ist bereits konfiguriert",
@@ -3370,7 +3370,7 @@
     "progress": {
       "probing": "Verbindung zu {host} wird hergestellt. Das kann einige Minuten dauern, wenn das Gerät langsam antwortet.",
       "legacy_token": "Warte darauf, dass {host} ein Gerätetoken an Home Assistant auf Port 8889 sendet. Schalten Sie, während Home Assistant wartet, je nach Modell Remote Control, Smart Control oder Smart Connect ein. Folgen Sie dazu der Anleitung Ihres Geräts. Das dauert bis zu anderthalb Minuten.",
-      "scanning": "Scanning your network for Samsung appliances. This takes about a minute."
+      "scanning": "Ihr Netzwerk wird nach Samsung-Geräten durchsucht. Das dauert etwa eine Minute."
     }
   },
   "options": {

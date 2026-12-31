@@ -3175,7 +3175,7 @@
     "step": {
       "user": {
         "title": "Aggiungi un elettrodomestico Samsung",
-        "description": "Inserisci l'indirizzo IP del tuo dispositivo Samsung. LocalThings lo configura automaticamente con un certificato autofirmato: la maggior parte dei dispositivi non richiede altro.",
+        "description": "Inserisci l'indirizzo IP del tuo dispositivo Samsung oppure lascia il campo vuoto per cercarne uno nella tua rete. LocalThings lo configura automaticamente con un certificato autofirmato: la maggior parte dei dispositivi non richiede altro.",
         "data": {
           "host": "Indirizzo IP",
           "use_max_fragment_length": "Usa max_fragment_length"
@@ -3187,7 +3187,7 @@
       },
       "user_reuse": {
         "title": "Aggiungi un elettrodomestico Samsung",
-        "description": "Inserisci l'indirizzo IP del tuo dispositivo Samsung. Le credenziali CA di un dispositivo LocalThings esistente verranno riutilizzate.",
+        "description": "Inserisci l'indirizzo IP del tuo dispositivo Samsung oppure lascia il campo vuoto per cercarne uno nella tua rete. Le credenziali CA di un dispositivo LocalThings esistente verranno riutilizzate.",
         "data": {
           "host": "Indirizzo IP",
           "use_max_fragment_length": "Usa max_fragment_length"
@@ -3315,13 +3315,13 @@
         }
       },
       "scan_results": {
-        "title": "Appliances found",
-        "description": "Choose the appliance to set up. An address that is not listed can be typed in.",
+        "title": "Dispositivi trovati",
+        "description": "Scegli il dispositivo da configurare. Puoi digitare un indirizzo che non è nell'elenco.",
         "data": {
-          "host": "IP address"
+          "host": "Indirizzo IP"
         },
         "data_description": {
-          "host": "The appliances that answered on your network."
+          "host": "I dispositivi che hanno risposto nella tua rete."
         }
       }
     },
@@ -3356,7 +3356,7 @@
       "callback_cert_rejected": "L'elettrodomestico ha risposto sulla porta 8889 ma ha rifiutato il certificato autofirmato di Home Assistant. Incolla il certificato e la chiave della CA AC14K_M perché LocalThings ne firmi uno accettato; poi la richiesta del token verrà ripetuta.",
       "callback_ca_rejected": "L'elettrodomestico ha risposto sulla porta 8889 ma ha rifiutato anche il certificato firmato con AC14K_M. Incolla un token ottenuto in altro modo e controlla il log di Home Assistant per l'errore di handshake.",
       "ca_refused": "{host} ha rifiutato anche il certificato firmato da quella CA. I suoi metadati di sicurezza indicano che usa solo certificati, quindi verifica di aver incollato la CA AC14K_M e la relativa chiave. Il log di Home Assistant riporta l'avviso esatto.",
-      "scan_empty": "The scan found no appliance on the subnets Home Assistant is on. Check that the appliance is on and on the same network, or enter its IP address."
+      "scan_empty": "La ricerca non ha trovato alcun dispositivo nelle sottoreti di Home Assistant. Verifica che il dispositivo sia acceso e nella stessa rete, oppure inserisci il suo indirizzo IP."
     },
     "abort": {
       "already_configured": "Il dispositivo è già configurato",
@@ -3370,7 +3370,7 @@
     "progress": {
       "probing": "Connessione a {host}. Può richiedere un paio di minuti se il dispositivo risponde lentamente.",
       "legacy_token": "In attesa che {host} invii un token del dispositivo a Home Assistant sulla porta 8889. Mentre Home Assistant attende, attiva Remote Control, Smart Control o Smart Connect in base al modello, seguendo le istruzioni del manuale. Richiede fino a un minuto e mezzo.",
-      "scanning": "Scanning your network for Samsung appliances. This takes about a minute."
+      "scanning": "Ricerca di dispositivi Samsung nella tua rete. Richiede circa un minuto."
     }
   },
   "options": {

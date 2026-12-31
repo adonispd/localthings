@@ -3175,7 +3175,7 @@
     "step": {
       "user": {
         "title": "Samsung készülék hozzáadása",
-        "description": "Adja meg a Samsung készülék IP-címét. A LocalThings automatikusan beállítja egy önaláírt tanúsítvánnyal – a legtöbb készülékhez semmi más nem szükséges.",
+        "description": "Adja meg a Samsung készülék IP-címét, vagy hagyja üresen a mezőt, hogy a hálózaton keressen egyet. A LocalThings automatikusan beállítja egy önaláírt tanúsítvánnyal – a legtöbb készülékhez semmi más nem szükséges.",
         "data": {
           "host": "IP-cím",
           "use_max_fragment_length": "A max_fragment_length használata"
@@ -3187,7 +3187,7 @@
       },
       "user_reuse": {
         "title": "Samsung készülék hozzáadása",
-        "description": "Adja meg a Samsung készülék IP-címét. A rendszer egy meglévő LocalThings-készülék CA hitelesítő adatait használja újra.",
+        "description": "Adja meg a Samsung készülék IP-címét, vagy hagyja üresen a mezőt, hogy a hálózaton keressen egyet. A rendszer egy meglévő LocalThings-készülék CA hitelesítő adatait használja újra.",
         "data": {
           "host": "IP-cím",
           "use_max_fragment_length": "A max_fragment_length használata"
@@ -3315,13 +3315,13 @@
         }
       },
       "scan_results": {
-        "title": "Appliances found",
-        "description": "Choose the appliance to set up. An address that is not listed can be typed in.",
+        "title": "Talált készülékek",
+        "description": "Válassza ki a beállítandó készüléket. A listában nem szereplő címet is beírhat.",
         "data": {
-          "host": "IP address"
+          "host": "IP-cím"
         },
         "data_description": {
-          "host": "The appliances that answered on your network."
+          "host": "A hálózaton válaszoló készülékek."
         }
       }
     },
@@ -3356,7 +3356,7 @@
       "callback_cert_rejected": "A készülék visszahívott a 8889-es porton, de elutasította a Home Assistant önaláírt tanúsítványát. Illessze be az AC14K_M CA tanúsítványát és kulcsát, hogy a LocalThings olyan tanúsítványt írhasson alá, amelyet a készülék elfogad; ezután a tokenkérés újraindul.",
       "callback_ca_rejected": "A készülék visszahívott a 8889-es porton, de az AC14K_M CA-val aláírt tanúsítványt is elutasította. Illesszen be egy más módon szerzett tokent; a kézfogási hibát a Home Assistant naplójában találja.",
       "ca_refused": "A(z) {host} az ezzel a CA-val aláírt tanúsítványt is elutasította. A biztonsági metaadatai szerint csak tanúsítványt fogad el, ezért ellenőrizze, hogy az AC14K_M CA-t és a hozzá tartozó kulcsot illesztette-e be. A pontos riasztást a Home Assistant naplója tartalmazza.",
-      "scan_empty": "The scan found no appliance on the subnets Home Assistant is on. Check that the appliance is on and on the same network, or enter its IP address."
+      "scan_empty": "A keresés nem talált készüléket azokon az alhálózatokon, amelyeken a Home Assistant is van. Ellenőrizze, hogy a készülék be van-e kapcsolva és ugyanazon a hálózaton van-e, vagy adja meg az IP-címét."
     },
     "abort": {
       "already_configured": "Az eszköz már konfigurálva van",
@@ -3370,7 +3370,7 @@
     "progress": {
       "probing": "Csatlakozás ehhez: {host}. Ha a készülék lassan válaszol, ez néhány percig is eltarthat.",
       "legacy_token": "Várakozás arra, hogy a(z) {host} eszköztokent küldjön a Home Assistant 8889-es portjára. Amíg a Home Assistant várakozik, kapcsolja be a készüléken a Remote Control, Smart Control vagy Smart Connect funkciót (amelyik az adott modellen megtalálható) a használati útmutató szerint. Ez legfeljebb másfél percig tart.",
-      "scanning": "Scanning your network for Samsung appliances. This takes about a minute."
+      "scanning": "Samsung készülékek keresése a hálózaton. Ez nagyjából egy percet vesz igénybe."
     }
   },
   "options": {

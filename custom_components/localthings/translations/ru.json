@@ -3175,7 +3175,7 @@
     "step": {
       "user": {
         "title": "Добавить прибор Samsung",
-        "description": "Введите IP-адрес вашего прибора Samsung. LocalThings автоматически настроит его с помощью самоподписанного сертификата — большинству приборов больше ничего не требуется.",
+        "description": "Введите IP-адрес вашего прибора Samsung или оставьте поле пустым, чтобы найти прибор в вашей сети. LocalThings автоматически настроит его с помощью самоподписанного сертификата — большинству приборов больше ничего не требуется.",
         "data": {
           "host": "IP-адрес",
           "use_max_fragment_length": "Использовать max_fragment_length"
@@ -3187,7 +3187,7 @@
       },
       "user_reuse": {
         "title": "Добавить прибор Samsung",
-        "description": "Введите IP-адрес вашего прибора Samsung. Будут использованы учётные данные центра сертификации (CA) от уже добавленного прибора LocalThings.",
+        "description": "Введите IP-адрес вашего прибора Samsung или оставьте поле пустым, чтобы найти прибор в вашей сети. Будут использованы учётные данные центра сертификации (CA) от уже добавленного прибора LocalThings.",
         "data": {
           "host": "IP-адрес",
           "use_max_fragment_length": "Использовать max_fragment_length"
@@ -3315,13 +3315,13 @@
         }
       },
       "scan_results": {
-        "title": "Appliances found",
-        "description": "Choose the appliance to set up. An address that is not listed can be typed in.",
+        "title": "Найденные приборы",
+        "description": "Выберите прибор для настройки. Адрес, которого нет в списке, можно ввести вручную.",
         "data": {
-          "host": "IP address"
+          "host": "IP-адрес"
         },
         "data_description": {
-          "host": "The appliances that answered on your network."
+          "host": "Приборы, которые ответили в вашей сети."
         }
       }
     },
@@ -3356,7 +3356,7 @@
       "callback_cert_rejected": "Прибор перезвонил на порт 8889, но отклонил самоподписанный сертификат Home Assistant. Вставьте сертификат и ключ CA AC14K_M, чтобы LocalThings мог подписать сертификат, который прибор примет; после этого запрос токена будет выполнен снова.",
       "callback_ca_rejected": "Прибор перезвонил на порт 8889, но отклонил и сертификат, подписанный CA AC14K_M. Вставьте токен, полученный другим способом, а ошибку рукопожатия смотрите в журнале Home Assistant.",
       "ca_refused": "{host} также отклонил сертификат, подписанный этим CA. Согласно его метаданным безопасности, он принимает только сертификаты, поэтому проверьте, что вы вставили CA AC14K_M и соответствующий ему ключ. Точное сообщение об ошибке записано в журнале Home Assistant.",
-      "scan_empty": "The scan found no appliance on the subnets Home Assistant is on. Check that the appliance is on and on the same network, or enter its IP address."
+      "scan_empty": "Поиск не нашёл ни одного прибора в подсетях, в которых находится Home Assistant. Убедитесь, что прибор включён и находится в той же сети, или введите его IP-адрес."
     },
     "abort": {
       "already_configured": "Устройство уже настроено",
@@ -3370,7 +3370,7 @@
     "progress": {
       "probing": "Подключение к {host}. Это может занять несколько минут, если прибор отвечает медленно.",
       "legacy_token": "Ожидание отправки токена устройства от {host} в Home Assistant на порт 8889. Пока Home Assistant ждёт, включите функцию Remote Control, Smart Control или Smart Connect согласно инструкции к вашей модели. Это занимает до полутора минут.",
-      "scanning": "Scanning your network for Samsung appliances. This takes about a minute."
+      "scanning": "Поиск приборов Samsung в вашей сети. Это занимает около минуты."
     }
   },
   "options": {

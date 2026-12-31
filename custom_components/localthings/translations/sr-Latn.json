@@ -3313,6 +3313,16 @@
           "retry_probe": "Pokušaj ponovo",
           "user": "Unesi drugu adresu"
         }
+      },
+      "scan_results": {
+        "title": "Appliances found",
+        "description": "Choose the appliance to set up. An address that is not listed can be typed in.",
+        "data": {
+          "host": "IP address"
+        },
+        "data_description": {
+          "host": "The appliances that answered on your network."
+        }
       }
     },
     "error": {
@@ -3345,7 +3355,8 @@
       "callback_port_in_use": "Port 8889 je već u upotrebi na Home Assistant-u, obično zbog zahteva za tokenom koji još uvek čeka. Pokušajte ponovo za minut i po.",
       "callback_cert_rejected": "Uređaj je uzvratio poziv na portu 8889, ali je odbio samopotpisani sertifikat Home Assistant-a. Nalepite AC14K_M CA sertifikat i ključ kako bi LocalThings mogao da potpiše onaj koji uređaj prihvata; zahtev za tokenom će se tada ponovo pokrenuti.",
       "callback_ca_rejected": "Uređaj je uzvratio poziv na portu 8889, ali je odbio i sertifikat potpisan od strane AC14K_M. Nalepite token koji ste pribavili na drugi način, i pogledajte dnevnik (log) Home Assistant-a za grešku pri rukovanju.",
-      "ca_refused": "{host} je takođe odbio sertifikat koji je potpisalo to sertifikaciono telo (CA). Prema njegovim bezbednosnim metapodacima koristi samo sertifikate, pa proverite da li ste nalepili AC14K_M CA i odgovarajući ključ. Dnevnik (log) Home Assistant-a beleži tačno upozorenje."
+      "ca_refused": "{host} je takođe odbio sertifikat koji je potpisalo to sertifikaciono telo (CA). Prema njegovim bezbednosnim metapodacima koristi samo sertifikate, pa proverite da li ste nalepili AC14K_M CA i odgovarajući ključ. Dnevnik (log) Home Assistant-a beleži tačno upozorenje.",
+      "scan_empty": "The scan found no appliance on the subnets Home Assistant is on. Check that the appliance is on and on the same network, or enter its IP address."
     },
     "abort": {
       "already_configured": "Uređaj je već konfigurisan",
@@ -3358,7 +3369,8 @@
     },
     "progress": {
       "probing": "Povezivanje sa {host}. Ovo može da potraje nekoliko minuta ako uređaj sporo odgovara.",
-      "legacy_token": "Čeka se da {host} pošalje token uređaja u Home Assistant na port 8889. Dok Home Assistant čeka, uključite Remote Control, Smart Control ili Smart Connect prema uputstvu za vaš model. Ovo traje do minut i po."
+      "legacy_token": "Čeka se da {host} pošalje token uređaja u Home Assistant na port 8889. Dok Home Assistant čeka, uključite Remote Control, Smart Control ili Smart Connect prema uputstvu za vaš model. Ovo traje do minut i po.",
+      "scanning": "Scanning your network for Samsung appliances. This takes about a minute."
     }
   },
   "options": {

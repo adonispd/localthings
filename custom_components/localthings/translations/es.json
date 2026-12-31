@@ -141,6 +141,16 @@
           "retry_probe": "Volver a intentarlo",
           "user": "Introducir otra dirección"
         }
+      },
+      "scan_results": {
+        "title": "Appliances found",
+        "description": "Choose the appliance to set up. An address that is not listed can be typed in.",
+        "data": {
+          "host": "IP address"
+        },
+        "data_description": {
+          "host": "The appliances that answered on your network."
+        }
       }
     },
     "error": {
@@ -173,7 +183,8 @@
       "callback_port_in_use": "El puerto 8889 ya está en uso en Home Assistant, normalmente por una solicitud de token que sigue esperando. Vuelve a intentarlo en un minuto y medio.",
       "callback_cert_rejected": "El electrodoméstico devolvió la llamada en el puerto 8889, pero rechazó el certificado autofirmado de Home Assistant. Pega el certificado y la clave de la CA AC14K_M para que LocalThings firme uno que acepte; después, la solicitud de token se repetirá.",
       "callback_ca_rejected": "El electrodoméstico devolvió la llamada en el puerto 8889, pero también rechazó el certificado firmado con AC14K_M. Pega un token obtenido de otra forma y consulta el registro de Home Assistant para ver el error del handshake.",
-      "ca_refused": "{host} también rechazó el certificado firmado por esa CA. Sus metadatos de seguridad indican que solo usa certificados, así que comprueba que pegaste la CA AC14K_M y su clave correspondiente. El registro de Home Assistant contiene la alerta exacta."
+      "ca_refused": "{host} también rechazó el certificado firmado por esa CA. Sus metadatos de seguridad indican que solo usa certificados, así que comprueba que pegaste la CA AC14K_M y su clave correspondiente. El registro de Home Assistant contiene la alerta exacta.",
+      "scan_empty": "The scan found no appliance on the subnets Home Assistant is on. Check that the appliance is on and on the same network, or enter its IP address."
     },
     "abort": {
       "already_configured": "El dispositivo ya está configurado",
@@ -186,7 +197,8 @@
     },
     "progress": {
       "probing": "Conectando con {host}. Puede tardar un par de minutos si el electrodoméstico responde despacio.",
-      "legacy_token": "Esperando a que {host} envíe un token de dispositivo a Home Assistant por el puerto 8889. Mientras Home Assistant espera, activa Remote Control, Smart Control o Smart Connect según el modelo y las instrucciones del manual. Tarda hasta un minuto y medio."
+      "legacy_token": "Esperando a que {host} envíe un token de dispositivo a Home Assistant por el puerto 8889. Mientras Home Assistant espera, activa Remote Control, Smart Control o Smart Connect según el modelo y las instrucciones del manual. Tarda hasta un minuto y medio.",
+      "scanning": "Scanning your network for Samsung appliances. This takes about a minute."
     }
   },
   "options": {

@@ -3313,6 +3313,16 @@
           "retry_probe": "Спробувати ще раз",
           "user": "Ввести іншу адресу"
         }
+      },
+      "scan_results": {
+        "title": "Appliances found",
+        "description": "Choose the appliance to set up. An address that is not listed can be typed in.",
+        "data": {
+          "host": "IP address"
+        },
+        "data_description": {
+          "host": "The appliances that answered on your network."
+        }
       }
     },
     "error": {
@@ -3345,7 +3355,8 @@
       "callback_port_in_use": "Порт 8889 у Home Assistant уже зайнятий, зазвичай через запит токена, що ще очікує. Повторіть спробу через півтори хвилини.",
       "callback_cert_rejected": "Прилад підключився назад на порт 8889, але відхилив самопідписаний сертифікат Home Assistant. Вставте сертифікат і ключ CA AC14K_M, щоб LocalThings міг підписати сертифікат, який прилад прийме; після цього запит токена буде виконано знову.",
       "callback_ca_rejected": "Прилад підключився назад на порт 8889, але відхилив і сертифікат, підписаний CA AC14K_M. Вставте токен, отриманий іншим способом, а помилку рукостискання дивіться в журналі Home Assistant.",
-      "ca_refused": "{host} також відхилив сертифікат, підписаний цим CA. Його метадані безпеки вказують, що він приймає лише сертифікати, тож перевірте, що ви вставили CA AC14K_M і відповідний йому ключ. Точне повідомлення про помилку записано в журналі Home Assistant."
+      "ca_refused": "{host} також відхилив сертифікат, підписаний цим CA. Його метадані безпеки вказують, що він приймає лише сертифікати, тож перевірте, що ви вставили CA AC14K_M і відповідний йому ключ. Точне повідомлення про помилку записано в журналі Home Assistant.",
+      "scan_empty": "The scan found no appliance on the subnets Home Assistant is on. Check that the appliance is on and on the same network, or enter its IP address."
     },
     "abort": {
       "already_configured": "Пристрій уже налаштовано",
@@ -3358,7 +3369,8 @@
     },
     "progress": {
       "probing": "З'єднання з {host}. Це може тривати кілька хвилин, якщо прилад відповідає повільно.",
-      "legacy_token": "Очікування надсилання токена пристрою від {host} у Home Assistant на порт 8889. Поки Home Assistant чекає, увімкніть Remote Control, Smart Control або Smart Connect — що саме є у вашій моделі, — як описано в інструкції до приладу. Це займає до півтори хвилини."
+      "legacy_token": "Очікування надсилання токена пристрою від {host} у Home Assistant на порт 8889. Поки Home Assistant чекає, увімкніть Remote Control, Smart Control або Smart Connect — що саме є у вашій моделі, — як описано в інструкції до приладу. Це займає до півтори хвилини.",
+      "scanning": "Scanning your network for Samsung appliances. This takes about a minute."
     }
   },
   "options": {

@@ -3313,6 +3313,16 @@
           "retry_probe": "Réessayer",
           "user": "Saisir une autre adresse"
         }
+      },
+      "scan_results": {
+        "title": "Appliances found",
+        "description": "Choose the appliance to set up. An address that is not listed can be typed in.",
+        "data": {
+          "host": "IP address"
+        },
+        "data_description": {
+          "host": "The appliances that answered on your network."
+        }
       }
     },
     "error": {
@@ -3345,7 +3355,8 @@
       "callback_port_in_use": "Le port 8889 est déjà utilisé sur Home Assistant, généralement par une demande de jeton encore en attente. Réessayez dans une minute et demie.",
       "callback_cert_rejected": "L'appareil a rappelé sur le port 8889 mais a refusé le certificat auto-signé de Home Assistant. Collez le certificat CA AC14K_M et sa clé pour que LocalThings puisse en signer un qu'il accepte ; la demande de jeton sera alors relancée.",
       "callback_ca_rejected": "L'appareil a rappelé sur le port 8889 mais a également refusé le certificat signé par AC14K_M. Collez un jeton obtenu par un autre moyen, et consultez le journal de Home Assistant pour l'erreur de négociation.",
-      "ca_refused": "{host} a également refusé le certificat signé par cette CA. Ses métadonnées de sécurité indiquent qu'il n'accepte que des certificats : vérifiez que vous avez collé la CA AC14K_M et la clé correspondante. Le journal de Home Assistant indique l'alerte exacte."
+      "ca_refused": "{host} a également refusé le certificat signé par cette CA. Ses métadonnées de sécurité indiquent qu'il n'accepte que des certificats : vérifiez que vous avez collé la CA AC14K_M et la clé correspondante. Le journal de Home Assistant indique l'alerte exacte.",
+      "scan_empty": "The scan found no appliance on the subnets Home Assistant is on. Check that the appliance is on and on the same network, or enter its IP address."
     },
     "abort": {
       "already_configured": "L'appareil est déjà configuré",
@@ -3358,7 +3369,8 @@
     },
     "progress": {
       "probing": "Connexion à {host}. Cela peut prendre quelques minutes si l'appareil est lent à répondre.",
-      "legacy_token": "En attente de l'envoi d'un jeton d'appareil par {host} à Home Assistant sur le port 8889. Pendant que Home Assistant attend, activez Remote Control, Smart Control ou Smart Connect selon votre modèle, en suivant les instructions du manuel. Cela prend jusqu'à une minute et demie."
+      "legacy_token": "En attente de l'envoi d'un jeton d'appareil par {host} à Home Assistant sur le port 8889. Pendant que Home Assistant attend, activez Remote Control, Smart Control ou Smart Connect selon votre modèle, en suivant les instructions du manuel. Cela prend jusqu'à une minute et demie.",
+      "scanning": "Scanning your network for Samsung appliances. This takes about a minute."
     }
   },
   "options": {

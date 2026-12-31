@@ -18,6 +18,7 @@ from functools import partial
 from typing import TYPE_CHECKING, Any, cast
 
 from homeassistant import config_entries
+from homeassistant.components import network
 from homeassistant.config_entries import SOURCE_DHCP, SOURCE_REAUTH, ConfigFlowResult
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
@@ -1640,7 +1641,8 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if not self._probe_task.done():
             return self.async_show_progress(
                 step_id="probing",
-                progress_action="probing",
+                # No address means the step is a network scan, not a probe.
+                progress_action="probing" if self._probe_host else "scanning",
                 progress_task=self._probe_task,
                 description_placeholders={"host": self._probe_host},
             )
@@ -1655,9 +1657,68 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if user_input is None:
             return await self._shown(await self._user_step(None))
-        return await self._in_background(user_input[CONF_HOST].strip(), self._user_step(user_input))
+        host = user_input.get(CONF_HOST, "").strip()
+        if not host:
+            # No address: look for appliances instead of asking for one.
+            return await self._in_background("", self._scan_step())
+        return await self._in_background(host, self._user_step(user_input))
 
-    async def _user_step(self, user_input: dict[str, Any] | None) -> _Outcome:
+    async def _scan_step(self) -> _Outcome:
+        """Scan the subnets Home Assistant is on and offer what answers."""
+        configured = {
+            entry.data[CONF_HOST]
+            for entry in self.hass.config_entries.async_entries(DOMAIN)
+            if CONF_HOST in entry.data
+        }
+        own: set[str] = set()
+        hosts: dict[str, None] = {}
+        for adapter in await network.async_get_adapters(self.hass):
+            if not adapter["enabled"]:
+                continue
+            for ipv4 in adapter["ipv4"]:
+                own.add(ipv4["address"])
+                for host in probing.scan_targets(
+                    ipv4["address"], ipv4["network_prefix"], skip=configured
+                ):
+                    hosts[host] = None
+        found = await self.hass.async_add_executor_job(
+            probing.scan, [host for host in hosts if host not in own]
+        )
+        _LOGGER.debug("Network scan of %d addresses found %s", len(hosts), found)
+        if not found:
+            return await self._user_step(None, scan_empty=True)
+        return self.async_show_form(
+            step_id="scan_results",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_HOST): SelectSelector(
+                        SelectSelectorConfig(
+                            options=[
+                                {
+                                    "value": hit.host,
+                                    "label": f"{hit.host} ({hit.label})" if hit.label else hit.host,
+                                }
+                                for hit in found
+                            ],
+                            mode=SelectSelectorMode.DROPDOWN,
+                            custom_value=True,
+                        )
+                    )
+                }
+            ),
+        )
+
+    async def async_step_scan_results(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Set up the address picked from a scan, as if it had been typed."""
+        if user_input is None:
+            return await self.async_step_user()
+        return await self.async_step_user({CONF_HOST: user_input[CONF_HOST]})
+
+    async def _user_step(
+        self, user_input: dict[str, Any] | None, *, scan_empty: bool = False
+    ) -> _Outcome:
         existing = self.hass.config_entries.async_entries(DOMAIN)
         # Only certificate entries have a leaf and CA to reuse; a PSK is
         # per-appliance and says nothing about the next one.
@@ -1669,6 +1730,8 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         has_creds = bool(certificate_entries)
 
         errors: dict[str, str] = {}
+        if scan_empty:
+            errors["base"] = "scan_empty"
 
         if user_input is not None:
             self._host = user_input[CONF_HOST].strip()
@@ -1775,7 +1838,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         # the first tries self-signed, later ones reuse the stored leaf. The
         # step_id still distinguishes them so their form text can differ.
         schema = vol.Schema(
-            {vol.Required(CONF_HOST): _TEXT, vol.Optional(CONF_USE_MFL, default=False): bool}
+            {vol.Optional(CONF_HOST): _TEXT, vol.Optional(CONF_USE_MFL, default=False): bool}
         )
         step_id = "user_reuse" if has_creds else "user"
 
